@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /napominanie-shop/stats.html
+Disallow: /napominanie-shop/love.html
+
+Sitemap: https://tima324.github.io/sitemap.xml
