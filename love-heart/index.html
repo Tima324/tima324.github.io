@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Это тебе ♥</title>
+<meta name="description" content="Открой ♥">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tima324.github.io/love-heart/">
+<meta property="og:title" content="Это тебе ♥">
+<meta property="og:description" content="Ма чог1 дукх езе сон хьо Аллах1 доьх">
+<meta property="og:image" content="https://tima324.github.io/love-heart/thumb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh;height:100dvh;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+h1{position:fixed;left:0;right:0;bottom:max(7vh,calc(env(safe-area-inset-bottom) + 28px));margin:0;padding:0 18px;text-align:center;
+  font:italic 600 clamp(28px,7vw,50px)/1.2 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;color:#ffd3e6;letter-spacing:.01em;
+  text-shadow:0 0 6px rgba(255,120,190,.9),0 0 22px rgba(255,90,170,.6),0 0 48px rgba(255,80,160,.35);
+  opacity:0;transform:translateY(14px);transition:opacity 2.2s ease,transform 2.2s ease;pointer-events:none}
+h1.on{opacity:1;transform:none}
+h1 span{display:inline-block}
+p{position:fixed;left:0;right:0;top:max(14px,env(safe-area-inset-top));margin:0;text-align:center;
+  font:14px/1.4 system-ui,sans-serif;color:#f6b8d4;opacity:0;transition:opacity 1.2s;pointer-events:none}
+p.on{opacity:.45}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<h1 id="msg"><span>Ма чог1 дукх езе</span> <span>сон хьо Аллах1 доьх</span></h1>
+<p id="hint">Нажми, чтобы собрать сердце заново · потяни, чтобы повернуть</p>
+<script>
+{
+const WORDS = ["I love you","Я тебя люблю","Je t'aime","Te amo","Ti amo","Ich liebe dich","Eu te amo","我爱你","사랑해요","愛してる",
+"Seni seviyorum","Sani sevaman","Мен сені жақсы көремін","Te iubesc","Kocham cię","Szeretlek","Jag älskar dig","Jeg elsker deg",
+"Eg elska þig","Ik hou van jou","Rakastan sinua","Anh yêu em","Aku cinta kamu","Mahal kita","Nakupenda","أحبك","אני אוהב אותך",
+"मैं तुमसे प्यार करता हूँ","Σ'αγαπώ","Is breá liom thú","Ես քեզ սիրում եմ","მიყვარხარ","Я тебе кохаю","Volim te","Miluji tě",
+"Ma armastan sind","Es tevi mīlu","Aš tave myliu","Ti voglio bene","Seni seviyorum","Men seni sevaman","Мин сине яратам","Обичам те"];
+
+const cv = document.getElementById('c'), ctx = cv.getContext('2d'), hint = document.getElementById('hint'), msg = document.getElementById('msg');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W, H, dpr, S;
+
+// 3D heart: (x²+9/4 z²+y²-1)³ - x²y³ - 9/80 z²y³ ≤ 0
+const F = (x,y,z) => { const a = x*x + 2.25*z*z + y*y - 1; return a*a*a - x*x*y*y*y - 0.1125*z*z*y*y*y; };
+function zMax(x,y){ let lo=0, hi=1; for(let i=0;i<18;i++){ const m=(lo+hi)/2; F(x,y,m)<=0?lo=m:hi=m; } return lo; }
+
+let P = [];
+function build(){
+  const n = Math.round(Math.min(1600, Math.max(950, W*H/650)));
+  P = [];
+  while(P.length < n){
+    const x = (Math.random()*2-1)*1.25, y = Math.random()*2.5-1.2;
+    if(F(x,y,0) > 0) continue;
+    const zm = zMax(x,y);
+    const side = Math.random() < .5 ? -1 : 1;
+    const z = side * zm * (Math.random() < .8 ? .7 + .3*Math.random() : Math.random());
+    P.push({
+      x, y, z, side,
+      w: WORDS[(Math.random()*WORDS.length)|0],
+      sx:(Math.random()*2-1)*2.6, sy:(Math.random()*2-1)*2.4, sz:(Math.random()*2-1)*1.2,
+      dx:(Math.random()-.5)*.15, dy:(Math.random()-.5)*.1,
+      delay: Math.random()*1.4, size:.75 + Math.random()*.55,
+      tw: Math.random()*Math.PI*2, tr: .6 + Math.random()*2.2,
+      hue: 322 + Math.random()*16, lit: 72 + Math.random()*10
+    });
+  }
+}
+
+// sparkle sprite
+const spr = document.createElement('canvas'); spr.width = spr.height = 64;
+{ const g = spr.getContext('2d'), c = 32;
+  const rg = g.createRadialGradient(c,c,0,c,c,22); rg.addColorStop(0,'rgba(255,230,245,.9)'); rg.addColorStop(.25,'rgba(255,170,215,.25)'); rg.addColorStop(1,'rgba(255,150,200,0)');
+  g.fillStyle = rg; g.fillRect(0,0,64,64);
+  g.fillStyle = '#fff'; g.beginPath(); g.moveTo(c,2);
+  g.quadraticCurveTo(c,c,62,c); g.quadraticCurveTo(c,c,c,62); g.quadraticCurveTo(c,c,2,c); g.quadraticCurveTo(c,c,c,2); g.fill(); }
+let SP = [];
+function buildSparkles(){
+  SP = Array.from({length: 70}, (_, i) => ({
+    onHeart: i < 26, idx: (Math.random()*1e6)|0,
+    x: Math.random(), y: Math.random(), s: .5 + Math.random(), ph: Math.random()*Math.PI*2, r: .7 + Math.random()*1.6
+  }));
+}
+
+function resize(){
+  dpr = Math.min(2, devicePixelRatio || 1);
+  W = innerWidth; H = innerHeight;
+  cv.width = W*dpr; cv.height = H*dpr;
+  S = Math.min(W, H*0.8) * 0.36;
+  build(); buildSparkles();
+}
+addEventListener('resize', resize); resize();
+
+const easeOut = t => 1 - (1-t)**3;
+const clamp = t => t < 0 ? 0 : t > 1 ? 1 : t;
+let start = performance.now(), yawDrag = 0, yawVel = 0, dragging = false, lastX = 0, moved = 0;
+
+cv.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; moved = 0; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => { if(!dragging) return; const d = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(d); yawDrag += d*0.01; yawVel = d*0.01; });
+cv.addEventListener('pointerup', () => { dragging = false; if(moved < 6){ start = performance.now(); yawDrag = 0; yawVel = 0; } });
+
+const INTRO = 1.6, GATHER = 3.2;
+function frame(now){
+  const t = (now - start)/1000;
+  if(!dragging){ yawDrag += yawVel; yawVel *= .95; }
+  const spin = t > INTRO ? (t - INTRO) : 0;
+  const cyc = spin % 9, turn = cyc < 5 ? 0 : (cyc-5)/4, ease = turn*turn*(3-2*turn);
+  const yaw = (reduce ? 0 : (Math.floor(spin/9) + ease)*Math.PI*2) + yawDrag;
+  const pitch = -0.08 + (reduce ? 0 : Math.sin(t*.7)*.05);
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const beat = reduce ? 1 : 1 + 0.025*Math.max(0, Math.sin(t*2.4))**8;
+  hint.classList.toggle('on', t > INTRO + GATHER + 3 && t < INTRO + GATHER + 9);
+  msg.classList.toggle('on', t > INTRO + GATHER - 0.8);
+
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.fillStyle = '#000'; ctx.fillRect(0,0,W,H);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+
+  const ox = W/2, oy = H*0.44, D = 4;
+  const fs = Math.max(7, S*0.042);
+  const list = [];
+  for(const p of P){
+    const g = reduce ? 1 : easeOut(clamp((t - INTRO*0.6 - p.delay)/ (GATHER*0.6)));
+    const drift = t*1;
+    // scattered position drifts, heart position rotates
+    const hx = p.x*beat, hy = p.y*beat, hz = p.z*beat;
+    const rx = hx*cy + hz*sy, rz0 = -hx*sy + hz*cy;
+    const ry = hy*cp - rz0*sp, rz = hy*sp + rz0*cp;
+    const qx = p.sx + p.dx*drift, qy = p.sy + p.dy*drift, qz = p.sz;
+    const X = qx + (rx - qx)*g, Y = qy + (ry - qy)*g, Z = qz + (rz - qz)*g;
+    const k = D/(D - Z);
+    // words lie flat on the heart's faces: they narrow when turned edge-on
+    const face = (1-g) + g*(p.side > 0 ? cy : -cy);
+    list.push({p, sx: ox + X*S*k, sy: oy - Y*S*k, k, Z, g, face});
+  }
+  list.sort((a,b) => a.Z - b.Z);
+  for(const o of list){
+    const p = o.p;
+    const fadeIn = clamp(t/0.9);
+    const depth = clamp((o.Z + 1.3)/2.6);
+    const front = o.g*(o.face > 0 ? 1 : .55);
+    const twinkle = .5 + .5*Math.sin(t*p.tr + p.tw);
+    let a = (0.22 + 0.6*depth*(0.4 + 0.6*front) + 0.25*twinkle**6) * fadeIn;
+    if(o.g < 1) a *= .55 + .45*o.g;
+    const L = Math.min(97, p.lit + 18*twinkle**8);
+    ctx.fillStyle = `hsla(${p.hue},70%,${L}%,${a.toFixed(3)})`;
+    ctx.font = `500 ${(fs*p.size*o.k).toFixed(1)}px system-ui,-apple-system,"Segoe UI",sans-serif`;
+    const fx = Math.abs(o.face) < .04 ? .04*Math.sign(o.face||1) : o.face;
+    ctx.setTransform(dpr*fx, 0, 0, dpr, o.sx*dpr, o.sy*dpr);
+    ctx.fillText(p.w, 0, 0);
+  }
+
+  // sparkles
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.globalCompositeOperation = 'lighter';
+  const sg = clamp((t - 0.2)/1.2);
+  for(const s of SP){
+    const v = Math.max(0, Math.sin(t*s.r + s.ph));
+    const a = v**3 * sg; if(a < .02) continue;
+    let x, y;
+    if(s.onHeart){ const o = list[s.idx % list.length]; if(!o || o.g < .9) continue; x = o.sx; y = o.sy; }
+    else { x = s.x*W; y = s.y*H; }
+    const r = (8 + 14*s.s) * (0.6 + 0.4*v);
+    ctx.globalAlpha = a;
+    ctx.drawImage(spr, x - r, y - r, r*2, r*2);
+  }
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
