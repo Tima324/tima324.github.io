@@ -113,29 +113,44 @@ function ld(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.
 const MED={};const VF={};
 // ----- stages data -----
 const STG=[
- {n:1,title:'Посвящение',items:[{v:'v1',cnt:53,sp:.68,w:760,d:2.8},{img:'screen',w:700,d:2.4},{img:'books',w:980,d:2.7}]},
+ {n:1,title:'Тайны Хогвартса',items:[{v:'v1c',cnt:202,sp:1,w:640,d:6.7},{v:'v1',cnt:53,sp:.68,w:760,d:2.8},{img:'books',w:980,d:2.7}]},
+ {n:2,title:'Магический рубеж',items:[],d:1.9},
+ {n:3,title:'Наследие магии',items:[{v:'v3a',cnt:70,sp:1,w:980,d:2.4},{img:'alias',w:720,d:2.4},{v:'v3b',cnt:159,sp:1,w:640,d:5.3}]},
  {n:4,title:'Узники Азкабана',items:[{img:'azk',w:700,d:2.4},{v:'v3',cnt:166,sp:1,w:640,d:5.6},{img:'hands',w:780,d:2.6}]},
+ {n:5,title:'Наследие магии',items:[],d:1.9},
  {n:6,title:'Код волшебного мира',items:[{img:'code',w:800,d:3.4}]},
+ {n:7,title:'Турнир четырёх заклинаний',items:[],d:1.9},
+ {n:8,title:'Проклятие Хогвартса: путь к свету',items:[],d:2.1},
+ {n:9,title:'Тайны философского камня',items:[],d:2.1},
 ];
 const J0=15.6;let tc=J0;
-for(const st of STG){st.B=tc;let s0=tc+.5;for(const it of st.items){it.s=s0;it.e=s0+it.d;s0=it.e-.4}st.E=s0+.4;tc=st.E-.2}
+for(const st of STG){st.B=tc;let s0=tc+.5;for(const it of st.items){it.s=s0;it.e=s0+it.d;s0=it.e-.4}st.E=st.items.length?s0+.4:tc+st.d;tc=st.E-.2}
 const JEND=tc+.2,DSH=JEND-9.5;
-const mediaReady=(async()=>{const ps=[];for(const k of['group','screen','books','azk','hands','code'])ps.push(ld('m/'+k+'.jpg').then(im=>MED[k]=im));
- for(const st of STG)for(const it of st.items)if(it.v){VF[it.v]=[];for(let i=1;i<=it.cnt;i++)ps.push(ld('m/'+it.v+'/'+String(i).padStart(3,'0')+'.jpg').then(im=>VF[it.v][i-1]=im))}
+const RENDER=/render/.test(location.search),FD=RENDER?'m/':'mw/',FS=RENDER?1:2;
+const mediaReady=(async()=>{const ps=[];for(const k of['group','books','azk','hands','code','alias'])ps.push(ld('m/'+k+'.jpg').then(im=>MED[k]=im));
+ for(const st of STG)for(const it of st.items)if(it.v){VF[it.v]=[];for(let i=1;i<=Math.ceil(it.cnt/FS);i++)ps.push(ld(FD+it.v+'/'+String(i).padStart(3,'0')+'.jpg').then(im=>VF[it.v][i-1]=im))}
  await Promise.all(ps)})();
+function lines0(st){return TW(st.title,92)>990?2:1}
 function stageBlock(st,t){
  const hin=sm(seg(t,st.B,st.B+.5)),hout=1-sm(seg(t,st.E-.5,st.E)),o=hin*hout;
  const a2=eb(seg(t,st.B+.1,st.B+.7));
- T('ЭТАП '+st.n,540,250,46,{font:'Montserrat',w:700,col:'#bfe9da',al:o,ls:16});
- let fsz=92;while(TW(st.title,fsz)>990&&fsz>40)fsz-=2;
- x.save();x.translate(540,345);x.scale(.8+.2*a2,.8+.2*a2);T(st.title,0,0,fsz,{al:cl(a2)*hout,col:'#fff',glow:'rgba(40,230,170,.8)'});x.restore();
+ T('ЭТАП '+st.n,540,lines0(st)>1?215:250,46,{font:'Montserrat',w:700,col:'#bfe9da',al:o,ls:16});
+ let lines=[st.title],fsz=92;
+ if(TW(st.title,fsz)>990){const w=st.title.split(' ');let best=null;for(let k=1;k<w.length;k++){const l=[w.slice(0,k).join(' '),w.slice(k).join(' ')];const m=Math.max(TW(l[0],80),TW(l[1],80));if(!best||m<best.m)best={l,m}}
+  lines=best.l;fsz=80;while(Math.max(...lines.map(l=>TW(l,fsz)))>990&&fsz>40)fsz-=2}
+ x.save();x.translate(540,345);x.scale(.8+.2*a2,.8+.2*a2);lines.forEach((l,k)=>T(l,0,(k-(lines.length-1)/2)*fsz*1.05,fsz,{al:cl(a2)*hout,col:'#fff',glow:'rgba(40,230,170,.8)'}));x.restore();
  const pw=700,gap=10,sw=(pw-gap*9)/10,lit=sm(seg(t,st.B+.3,st.B+.9));
  for(let i=0;i<10;i++){const on=i<st.n-1||(i==st.n-1&&lit>0);x.save();x.globalAlpha=o;x.fillStyle=on?G:'rgba(255,255,255,.12)';if(on){x.shadowColor='rgba(40,230,170,.9)';x.shadowBlur=i==st.n-1?16+24*(1-lit):16}
-  x.beginPath();x.roundRect(540-pw/2+i*(sw+gap),430,sw,16,8);x.fill();x.restore()}
+  x.beginPath();x.roundRect(540-pw/2+i*(sw+gap),lines.length>1?470:430,sw,16,8);x.fill();x.restore()}
  for(const it of st.items){if(t<it.s||t>it.e)continue;const ein=eo(seg(t,it.s,it.s+.6)),eout=sm(seg(t,it.e-.4,it.e));
   const al=ein*(1-eout);const rot=(1-ein)*.06-eout*.04;
-  const img=it.v?VF[it.v][cl(Math.floor((t-it.s)*30*it.sp),0,it.cnt-1)]:MED[it.img];
+  const img=it.v?VF[it.v][cl(Math.floor(Math.floor((t-it.s)*30*it.sp)/FS),0,Math.ceil(it.cnt/FS)-1)]:MED[it.img];
   card(img,540+(1-ein)*300-eout*300,1180,it.w,seg(t,it.s,it.e),al,rot)}
+ if(!st.items.length){const a=eb(seg(t,st.B+.15,st.B+.75));const r=230;
+  x.save();x.globalAlpha=o;x.translate(540,1100);
+  x.save();x.rotate(t*.6);for(let k=0;k<24;k++){const ang=k/24*6.283;x.fillStyle=k%3?'rgba(120,255,210,.55)':'rgba(255,210,122,.9)';x.beginPath();x.arc(Math.cos(ang)*r*(.9+.1*a),Math.sin(ang)*r*(.9+.1*a),k%3?3:5,0,6.28);x.fill()}x.restore();
+  x.strokeStyle='rgba(47,214,163,.5)';x.lineWidth=3;x.beginPath();x.arc(0,0,r*.78*a,0,6.28);x.stroke();
+  x.scale(.6+.4*a,.6+.4*a);T(String(st.n),0,10,300,{col:'#fff',al:cl(a),glow:'rgba(40,230,170,.9)'});x.restore()}
 }
 function card(img,cx,cy,w,zu,al,rot=0,dy=0){
  if(!img||al<=0)return;const h=w*img.height/img.width;
