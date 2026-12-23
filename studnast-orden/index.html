@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>СтудНаст · Свиток благодарности Ордену Наставничества</title>
+<meta name="description" content="10 этапов пройдено. Спасибо каждому наставнику, куратору и хранителю Ордена.">
+<meta property="og:title" content="✦ Свиток благодарности · Орден Наставничества">
+<meta property="og:description" content="10 этапов пройдено. Спасибо каждому наставнику, куратору и хранителю Ордена 💚">
+<meta property="og:image" content="https://tima324.github.io/studnast-orden/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#03110d">
+<style>
+@font-face{font-family:Cormorant;src:url(f/Cormorant.woff2) format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:Montserrat;src:url(f/Montserrat.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--em:#0b9f7c;--eml:#3fe0b0;--gold:#e9c46a;--gold2:#fff1c1;--gold3:#a87b2c;--ink:#03110d;--parch:#f3e6c4}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--ink);scroll-behavior:smooth}
+body{margin:0;color:#e9efe9;font-family:Montserrat,system-ui,sans-serif;overflow-x:hidden}
+body.locked{overflow:hidden;height:100vh}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+main{position:relative;z-index:2}
+section{position:relative;padding:90px 22px;max-width:980px;margin:0 auto}
+.gold{background:linear-gradient(100deg,#9c6d22 0%,#e9c46a 22%,#fff3c8 40%,#e9c46a 55%,#a87b2c 75%,#f6d88a 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite}
+@keyframes sheen{to{background-position:-220% 0}}
+.serif{font-family:Cormorant,Georgia,serif}
+.cap{font-family:Montserrat;font-weight:600;letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:#bfe9da}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px auto;color:var(--gold)}
+.orn i{display:block;height:1px;width:min(110px,22vw);background:linear-gradient(90deg,transparent,var(--gold))}
+.orn i:last-child{transform:scaleX(-1)}
+.orn b{font-size:18px;text-shadow:0 0 12px rgba(255,210,120,.9)}
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- intro / envelope ---------- */
+#intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%,#0b3a2d,#03110d 72%);transition:opacity 1.4s ease 1.1s,visibility 0s 2.6s}
+#intro.open{opacity:0;visibility:hidden}
+#intro .cap{margin-bottom:26px;opacity:.85}
+.env{position:relative;width:min(420px,80vw);aspect-ratio:1.45;perspective:900px;cursor:pointer;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6));animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.env .back{position:absolute;inset:0;background:linear-gradient(160deg,#efe0b8,#d9c28c);border-radius:6px}
+.env .letter{position:absolute;left:7%;right:7%;top:8%;bottom:8%;background:linear-gradient(#fbf3dc,#efe1ba);border-radius:3px;transition:transform 1.1s cubic-bezier(.3,.7,.2,1) .45s;display:flex;align-items:center;justify-content:center;font-family:Cormorant;font-size:22px;color:#5a4320;font-weight:600}
+.env .front{position:absolute;inset:0;border-radius:6px;background:linear-gradient(160deg,#e6d3a2,#cdb27a);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.env .flap{position:absolute;left:0;right:0;top:0;height:62%;transform-origin:top;background:linear-gradient(180deg,#d8c08a,#c4a66b);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .9s cubic-bezier(.5,0,.2,1) .25s;z-index:3;backface-visibility:hidden}
+.env .seal{position:absolute;left:50%;top:56%;width:31%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:4;transition:transform .5s,opacity .5s}
+.env .seal svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.env .seal::after{content:'';position:absolute;inset:-14%;border-radius:50%;box-shadow:0 0 0 0 rgba(63,224,176,.5);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 22px rgba(63,224,176,0)}100%{box-shadow:0 0 0 0 rgba(63,224,176,0)}}
+#intro.open .seal{transform:translate(-50%,-50%) scale(1.5) rotate(-12deg);opacity:0}
+#intro.open .flap{transform:rotateX(180deg)}
+#intro.open .letter{transform:translateY(-62%)}
+#intro .tap{margin-top:34px;font-family:Cormorant;font-style:italic;font-size:21px;color:#e8dcb5;opacity:.9;animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.45}}
+
+/* ---------- hero ---------- */
+#hero{min-height:100vh;min-height:100svh;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 18px 0;overflow:hidden}
+#hero .logo{width:76px;height:76px;margin-bottom:12px;filter:drop-shadow(0 0 18px rgba(63,224,176,.6))}
+#hero h1{margin:6px 0 0;font-family:Cormorant;font-weight:600;line-height:.95;font-size:clamp(48px,12vw,110px);letter-spacing:.02em}
+#hero h1 small{display:block;font-size:.42em;letter-spacing:.32em;font-weight:500;margin-bottom:10px;color:#d9e8df}
+#hero .sub{font-family:Cormorant;font-style:italic;font-size:clamp(20px,4.6vw,28px);color:#efe4c4;margin-top:16px}
+.stars10{display:flex;gap:clamp(6px,2vw,14px);justify-content:center;margin:26px 0 6px}
+.stars10 span{font-size:clamp(18px,5vw,28px);color:#294a40;transition:color .5s,text-shadow .5s,transform .5s}
+.stars10 span.on{color:var(--gold2);text-shadow:0 0 10px #ffd27a,0 0 26px rgba(255,190,80,.8);transform:scale(1.15)}
+.done{font-weight:700;letter-spacing:.38em;font-size:13px;color:var(--eml);text-shadow:0 0 14px rgba(63,224,176,.6);opacity:0;transition:opacity 1s}
+.done.on{opacity:1}
+#castle{width:min(1100px,150vw);margin-top:auto;display:block;position:relative;left:50%;transform:translateX(-50%)}
+.scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;color:#cfe9df;opacity:.75;text-align:center}
+.scroll::after{content:'';display:block;margin:8px auto 0;width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- parchment letter ---------- */
+.scroll-wrap{position:relative;max-width:700px;margin:0 auto}
+.rod{height:26px;border-radius:13px;background:linear-gradient(#6b4a1c,#d9a94f 35%,#8a5f22 70%,#4a3110);box-shadow:0 6px 14px rgba(0,0,0,.5);position:relative;z-index:2;margin:0 -14px}
+.rod::before,.rod::after{content:'';position:absolute;top:-5px;width:22px;height:36px;border-radius:9px;background:radial-gradient(circle at 40% 35%,#ffe7a6,#b8872f 55%,#5a3c12)}
+.rod::before{left:-12px}.rod::after{right:-12px}
+.parch{position:relative;margin:-8px 0;padding:46px clamp(22px,6vw,62px) 50px;color:#3b2a12;background:
+ radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.55),transparent 50%),
+ radial-gradient(ellipse at 80% 90%,rgba(160,110,40,.25),transparent 55%),
+ linear-gradient(90deg,#d8bf86,#f6e9c6 8%,#f8edcf 50%,#f3e3bb 92%,#d3b77a);box-shadow:inset 0 0 60px rgba(120,80,20,.35);max-height:0;overflow:hidden;transition:max-height 2.6s cubic-bezier(.4,0,.2,1)}
+.scroll-wrap.in .parch{max-height:2200px}
+.parch h2{font-family:Cormorant;font-weight:700;font-size:clamp(30px,6.5vw,44px);margin:0 0 18px;text-align:center;color:#5a3d12}
+.parch p{font-family:Cormorant;font-size:clamp(20px,4.6vw,24px);line-height:1.45;margin:0 0 16px;font-weight:500}
+.parch p:first-of-type::first-letter{float:left;font-size:3.3em;line-height:.8;padding:6px 8px 0 0;color:#0b6e55;font-weight:700}
+.parch .sign{text-align:right;font-style:italic;margin-top:26px}
+.parch .pseal{position:absolute;right:18px;bottom:14px;width:74px;opacity:.95;transform:rotate(-10deg)}
+
+/* ---------- path ---------- */
+h2.t{font-family:Cormorant;font-weight:600;text-align:center;font-size:clamp(34px,8vw,58px);margin:8px 0 6px;line-height:1.05}
+p.lead{text-align:center;font-family:Cormorant;font-style:italic;font-size:clamp(19px,4.4vw,23px);color:#e2dcc6;max-width:640px;margin:8px auto 0}
+.path{position:relative;margin:50px auto 0;max-width:620px}
+.path::before{content:'';position:absolute;left:31px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--gold3),var(--em) 50%,var(--gold3));opacity:.55}
+.st{position:relative;display:flex;align-items:center;gap:20px;margin:0 0 22px}
+.st .n{flex:none;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Cormorant;font-weight:700;font-size:24px;color:var(--gold2);background:radial-gradient(circle at 35% 30%,#165a47,#06261d 70%);border:1.5px solid var(--gold);box-shadow:0 0 0 4px rgba(233,196,106,.08),0 0 24px rgba(63,224,176,.25);position:relative;z-index:1}
+.st .tx{flex:1;padding:14px 18px;border-radius:14px;background:linear-gradient(90deg,rgba(11,159,124,.13),rgba(11,159,124,.02));border:1px solid rgba(233,196,106,.18)}
+.st .tx small{display:block;font-size:11px;letter-spacing:.28em;color:#9fd9c5;font-weight:600}
+.st .tx b{display:block;font-family:Cormorant;font-size:clamp(21px,5vw,26px);font-weight:600;color:#f6efd8;margin-top:2px}
+.st.fin .n{width:74px;height:74px;margin-left:-5px;font-size:28px;background:radial-gradient(circle at 35% 30%,#ffe9a8,#c28d2e 60%,#6b4710);color:#2b1b05;box-shadow:0 0 30px rgba(255,200,90,.7),0 0 70px rgba(255,200,90,.35)}
+.st.fin .tx{border-color:rgba(233,196,106,.55);background:linear-gradient(90deg,rgba(233,196,106,.2),rgba(233,196,106,.02))}
+
+/* ---------- hall ---------- */
+.grp{margin:56px 0 0}
+.grp>h3{text-align:center;font-family:Montserrat;font-weight:600;font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:#bfe9da;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px;justify-content:center}
+.grid.one{grid-template-columns:minmax(270px,440px)}
+.card{position:relative;padding:30px 22px 24px;text-align:center;border-radius:6px;cursor:pointer;
+ background:radial-gradient(ellipse at 50% 0%,rgba(63,224,176,.16),transparent 60%),linear-gradient(170deg,#0c3a2e,#06201a 60%,#041611);
+ border:1px solid rgba(233,196,106,.55);box-shadow:inset 0 0 0 5px rgba(4,22,17,1),inset 0 0 0 6px rgba(233,196,106,.28),0 18px 40px rgba(0,0,0,.45);transition:transform .5s,box-shadow .5s}
+.card:hover,.card.glow{transform:translateY(-4px);box-shadow:inset 0 0 0 5px rgba(4,22,17,1),inset 0 0 0 6px rgba(233,196,106,.5),0 0 34px rgba(233,196,106,.3),0 18px 40px rgba(0,0,0,.45)}
+.card .co{position:absolute;width:26px;height:26px;border:1.5px solid var(--gold);opacity:.8}
+.card .co.a{left:10px;top:10px;border-right:0;border-bottom:0;border-radius:10px 0 0 0}
+.card .co.b{right:10px;top:10px;border-left:0;border-bottom:0;border-radius:0 10px 0 0}
+.card .co.c{left:10px;bottom:10px;border-right:0;border-top:0;border-radius:0 0 0 10px}
+.card .co.d{right:10px;bottom:10px;border-left:0;border-top:0;border-radius:0 0 10px 0}
+.card .ws{width:78px;height:78px;margin:0 auto 14px;display:block;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.card .mt{font-size:10.5px;letter-spacing:.26em;font-weight:700;text-transform:uppercase;color:var(--gold);line-height:1.6}
+.card .nm{font-family:Cormorant;font-weight:700;font-size:clamp(27px,6.6vw,31px);line-height:1.05;margin:8px 0 4px;color:#fbf4df}
+.card .fn{font-family:Cormorant;font-style:italic;font-size:16px;color:#bcd8cd}
+.card .rl{font-size:12.5px;line-height:1.5;color:#cfe6dc;margin:12px auto 0;max-width:290px}
+.card .fac{font-size:11px;letter-spacing:.12em;color:#86c4ae;margin-top:6px;text-transform:uppercase}
+.card .ln{height:1px;margin:16px auto;width:60%;background:linear-gradient(90deg,transparent,rgba(233,196,106,.7),transparent)}
+.card .th{font-family:Cormorant;font-style:italic;font-size:19.5px;line-height:1.35;color:#f3e6c4}
+.card.big{padding:38px 26px 30px}
+.card.big .ws{width:96px;height:96px}
+.card.big .nm{font-size:clamp(32px,8vw,40px)}
+
+/* ---------- keepers ---------- */
+#keepers{text-align:center}
+.candles{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 18px;max-width:640px;margin:36px auto 10px}
+.cd{width:14px;height:44px;position:relative;opacity:.35;transition:opacity 1s}
+.cd::before{content:'';position:absolute;left:2px;right:2px;bottom:0;height:30px;border-radius:2px 2px 1px 1px;background:linear-gradient(90deg,#cbbf9e,#fbf3dc 45%,#d9cba6)}
+.cd::after{content:'';position:absolute;left:50%;top:0;width:8px;height:13px;margin-left:-4px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff 0 20%,#ffd36b 45%,#ff8a1e 80%,transparent 82%);box-shadow:0 0 14px 5px rgba(255,190,80,.45);opacity:0;transition:opacity .6s;animation:flick 1.6s ease-in-out infinite alternate}
+.cd.lit{opacity:1}.cd.lit::after{opacity:1}
+@keyframes flick{0%{transform:scale(1,1) rotate(-2deg)}50%{transform:scale(.92,1.08) rotate(2deg)}100%{transform:scale(1.04,.95) rotate(-1deg)}}
+.kp{font-family:Cormorant;font-size:clamp(20px,4.8vw,24px);line-height:1.5;color:#efe6cc;max-width:660px;margin:14px auto 0}
+.kp em{color:var(--gold2)}
+
+/* ---------- dirs ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
+.chips span{padding:10px 16px;border-radius:30px;border:1px solid rgba(233,196,106,.45);background:rgba(11,159,124,.1);font-size:13px;font-weight:600;letter-spacing:.04em;color:#e9f5ef}
+.chips span::before{content:'✦ ';color:var(--gold)}
+
+/* ---------- finale ---------- */
+#fin{text-align:center;padding-bottom:140px}
+#fin .logo{width:92px;height:92px;filter:drop-shadow(0 0 24px rgba(63,224,176,.7))}
+#fin .big{font-family:Cormorant;font-weight:700;font-size:clamp(70px,20vw,150px);line-height:1;margin:16px 0 6px}
+#fin .motto{font-family:Cormorant;font-style:italic;font-size:clamp(22px,5.4vw,30px);color:#f1e7c8;max-width:600px;margin:10px auto}
+#fin .from{margin-top:26px;font-size:13px;letter-spacing:.16em;color:#a9d8c6;text-transform:uppercase;line-height:1.8}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.btn{font:600 14px Montserrat;letter-spacing:.06em;padding:13px 22px;border-radius:40px;border:1px solid var(--gold);color:#fff4d4;background:linear-gradient(180deg,rgba(233,196,106,.22),rgba(233,196,106,.06));cursor:pointer}
+.btn.g{border-color:rgba(63,224,176,.6);background:rgba(11,159,124,.18);color:#d7f5ea}
+.foot{font-size:11px;color:#5f8f7f;letter-spacing:.1em;margin-top:40px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.scroll-wrap .parch{max-height:none}}
+</style></head>
+<body class="locked">
+<canvas id="sky"></canvas>
+
+<div id="intro">
+ <div class="cap">Орден Наставничества · СтудНаст</div>
+ <div class="env" id="env" role="button" aria-label="Открыть свиток">
+  <div class="back"></div>
+  <div class="letter">Спасибо ✦</div>
+  <div class="front"></div>
+  <div class="flap"></div>
+  <div class="seal" id="seal0"></div>
+ </div>
+ <div class="tap">Коснитесь печати, чтобы открыть</div>
+</div>
+
+<main>
+<section id="hero">
+ <svg class="logo" id="logo1" viewBox="-1.12 -1.12 2.24 2.24"></svg>
+ <div class="cap">Свиток благодарности</div>
+ <h1 class="gold"><small>СтудНаст</small>Орден<br>Наставничества</h1>
+ <div class="orn"><i></i><b>✦</b><i></i></div>
+ <div class="stars10" id="stars10"></div>
+ <div class="done" id="done">10 ЭТАПОВ ПРОЙДЕНО</div>
+ <div class="sub">Тем, кто вёл нас от первого испытания до последнего</div>
+ <svg id="castle" viewBox="0 0 1100 300" preserveAspectRatio="xMidYMax meet"></svg>
+ <div class="scroll">ЛИСТАЙТЕ</div>
+</section>
+
+<section id="letter">
+ <div class="scroll-wrap rv" id="sw">
+  <div class="rod"></div>
+  <div class="parch">
+   <h2>Дорогие наставники!</h2>
+   <p>Десять этапов позади. Десять испытаний, десять историй и десять раз, когда казалось, что сложнее уже не будет. И каждый раз рядом были вы.</p>
+   <p>Вы не просто проводили этапы. Вы зажигали свет там, где мы сомневались, верили в нас раньше, чем мы сами, и терпеливо ждали, пока каждый найдёт свой путь.</p>
+   <p>Этот свиток — маленькая попытка сказать большое спасибо. За время, которое вы отдавали нам. За знания. За терпение. За тёплое слово в нужный момент.</p>
+   <p>Всё началось со слов <b>«Ваш путь начинается сегодня»</b>. Теперь мы знаем: этот путь не заканчивается. Однажды мы сами станем для кого-то наставниками — и будем светить так же, как вы светили нам.</p>
+   <p class="sign">С благодарностью и уважением —<br>ваш курсант, прошедший все 10 этапов</p>
+   <svg class="pseal" id="seal2" viewBox="-1.25 -1.25 2.5 2.5"></svg>
+  </div>
+  <div class="rod"></div>
+ </div>
+</section>
+
+<section id="path">
+ <div class="rv"><div class="cap" style="text-align:center">Карта испытаний</div>
+ <h2 class="t gold">Путь в десять этапов</h2>
+ <p class="lead">Каждый этап — новая глава. Каждую главу для нас написали вы.</p></div>
+ <div class="path" id="pathlist"></div>
+</section>
+
+<section id="hall">
+ <div class="rv"><div class="cap" style="text-align:center">Зал Наставников</div>
+ <h2 class="t gold">Хранители Ордена</h2>
+ <p class="lead">Имена, которые мы запомним. Нажмите на свиток — и он засияет.</p></div>
+ <div id="groups"></div>
+</section>
+
+<section id="keepers">
+ <div class="rv"><div class="cap">И отдельно</div>
+ <h2 class="t gold">Тем, чьих имён нет в свитке</h2></div>
+ <div class="candles rv" id="candles"></div>
+ <p class="kp rv">Кураторам, наставникам, помощникам и всем, кто был рядом и оставался за кулисами. Каждое испытание, которое прошли мы, сначала прошли вы: придумали, подготовили, проверили и вложили в него душу.</p>
+ <p class="kp rv">Ваших имён здесь нет — но <em>ваш свет есть в каждом этапе</em>. Каждая свеча на этой странице горит для одного из вас.</p>
+</section>
+
+<section id="dirs">
+ <div class="rv"><div class="cap" style="text-align:center">Направления Ордена</div>
+ <h2 class="t gold">Магия, которая продолжается</h2>
+ <div class="chips">
+  <span>Школа Наставничества</span><span>Курация первых курсов</span><span>Перезагрузка Наставника</span><span>СтудМедиа</span><span>StudBrain</span><span>Nast.App</span><span>Тихая поддержка</span><span>StudArt</span>
+ </div></div>
+</section>
+
+<section id="fin">
+ <div class="rv">
+  <svg class="logo" id="logo2" viewBox="-1.12 -1.12 2.24 2.24"></svg>
+  <div class="big gold">Спасибо</div>
+  <div class="orn"><i></i><b>✦</b><i></i></div>
+  <div class="motto">«Мы работаем не для всех — мы работаем для каждого»</div>
+  <div class="motto" style="font-size:clamp(18px,4.4vw,22px);color:#cfe6dc">И каждый из нас это почувствовал.</div>
+  <div class="from">СтудНаст · Студенческое наставничество<br>Астраханский ГМУ</div>
+  <div class="btns"><button class="btn" id="share">✦ Поделиться свитком</button><button class="btn g" id="again">↻ Открыть заново</button></div>
+  <div class="foot">Свиток создан с благодарностью · 10 из 10 этапов</div>
+ </div>
+</section>
+</main>
+
+<script>
+/* ---------------- data ---------------- */
+const STAGES=['Тайны Хогвартса','Магический рубеж','Наследие магии','Узники Азкабана','Наследие магии','Код волшебного мира','Турнир четырёх заклинаний','Проклятие Хогвартса: путь к свету','Тайны философского камня','Финал · Орден Наставничества'];
+const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
+const GROUPS=[
+ {h:'Глава Ордена',big:1,p:[
+  ['Асадова','Интизар','Видадиевна','Верховная хранительница Ордена','Руководитель молодёжного движения «Студенческое наставничество» · главный наставник по работе с кураторами','лечебный факультет','За то, что собрали Орден и вели его от первого этапа до последнего. С вашего света начался весь наш путь.']]},
+ {h:'Главные наставники',p:[
+  ['Ганчаев','Магомед-Эми','Хамзатович','Главный проводник курсантов','Главный наставник по работе с курсантами','лечебный факультет','За силу, с которой вы вели курсантов, и за веру в каждого из нас — даже когда мы сами в себя не верили.'],
+  ['Саидова','Айна','','Хранительница кураторов','Главный наставник по работе с кураторами','','За заботу о тех, кто заботился о нас. Каждый куратор светил ярче благодаря вам.'],
+  ['Алероев','Гилани','Асланбекович','Мастер мудрости','Наставник-эксперт','стоматологический факультет','За опыт и мудрость, которыми вы делились щедро и без остатка.']]},
+ {h:'Старшие наставники факультетов',p:[
+  ['Хункарбиева','Амина','Руслановна','Хранительница лечебного крыла','Старший наставник лечебного факультета','лечебный факультет','За то, что лечебный факультет всегда чувствовал надёжную опору.'],
+  ['Малачев','Салман','','Верный спутник лечебного крыла','Помощник старшего наставника лечебного факультета','лечебный факультет','За надёжное плечо и помощь, которая всегда оказывалась рядом вовремя.'],
+  ['Мельникова','Дарья','Сергеевна','Хранительница педиатрической башни','Старший наставник педиатрического факультета','педиатрический факультет','За тепло и внимание, с которыми вы вели свой факультет.'],
+  ['Утежанова','Алина','Анваровна','Хранительница стоматологической башни','Старший наставник стоматологического факультета','стоматологический факультет','За чуткость и поддержку на каждом шаге пути.'],
+  ['Арсельгова','Зухра','Алиевна','Хранительница медико-биологических башен','Старший наставник факультетов медико-биологического профиля','фармацевтический факультет','За то, что ни один факультет не остался без внимания и заботы.']]},
+ {h:'Хранители дел Ордена',p:[
+  ['Лютфиллаева','Марьям','Мукимовна','Хранительница древних свитков','Старший наставник по работе с документацией','лечебный факультет','За порядок в каждом свитке. Без вас магия Ордена просто рассыпалась бы.'],
+  ['Байрамова','Лейла','Ширзадовна','Встречающая у врат','Старший наставник по работе с абитуриентами','педиатрический факультет','За первые шаги тех, кто только приходит в медицину. Вы — первое тепло, которое они встречают.'],
+  ['Леонтьева','Полина','Андреевна','Хранительница добрых дел','Старший наставник по работе с платформой ДОБРО.РУ','педиатрический факультет','За добрые дела Ордена, которые теперь записаны навсегда.'],
+  ['Хоффманн','Даниэла','','Архитектор знаний','Старший наставник по организации образовательных программ','педиатрический факультет','За каждую программу, после которой мы становились сильнее и мудрее.'],
+  ['Саламов','Алимхан','Камалович','Страж качества','Старший наставник по качеству и анализу мероприятий','стоматологический факультет','За внимание к каждой детали: каждый этап стал лучше благодаря вам.']]},
+ {h:'Голос и летопись Ордена · СтудМедиа',p:[
+  ['Цычоева','Пятимат','Руслановна','Летописица Ордена','Руководитель СтудМедиа','лечебный факультет','За то, что каждый момент нашего пути сохранён в кадре — навсегда.'],
+  ['Мамаева','Бурлият','Абдулбасировна','Голос Ордена','Пресс-секретарь СтудМедиа','лечебный факультет','За слова, которыми Орден говорил с миром, — точные, живые и тёплые.']]},
+ {h:'Проекты Ордена',p:[
+  ['Батаев','Юсуп','','Хранитель тихого света','Руководитель проекта «Тихая поддержка»','','За тихую поддержку, которая порой звучит громче любых слов.']]}
+];
+
+/* ---------------- svg helpers ---------------- */
+function logoPath(){ // vector of the StudNast mark, unit radius
+ const a0=29*Math.PI/180,a1=329*Math.PI/180,R=1,r=.767,P=(rr,a)=>(rr*Math.cos(a)).toFixed(4)+' '+(rr*Math.sin(a)).toFixed(4);
+ let d=`M${P(R,a0)} A${R} ${R} 0 1 1 ${P(R,a1)} L${P(r,a1)} A${r} ${r} 0 1 0 ${P(r,a0)} Z`;
+ const rect=(x,y,w,h)=>`M${x} ${y}h${w}v${h}h${-w}Z`;
+ d+=rect(.007,.033-.7465,.256,1.493);
+ [[-.167,.087],[-.027,.087],[.16,.087]].forEach(b=>d+=rect(.263,b[0],.537,b[1]));
+ d+=rect(.8,-.433,.233,.886);
+ return d;
+}
+function logoSVG(el,col='#0b9f7c'){el.innerHTML=`<path d="${logoPath()}" fill="${col}"/>`}
+let sid=0;
+function waxSeal(inner,opts={}){ // returns svg markup of green wax seal; inner: 'logo' or initials text
+ const id='w'+(sid++),N=48,pts=[];
+ for(let i=0;i<N;i++){const a=i/N*Math.PI*2,rr=1.08+Math.sin(i*2.7+sid)*.035+Math.sin(i*1.3+sid*3)*.04+(i%5==0?.05:0);pts.push((rr*Math.cos(a)).toFixed(3)+','+(rr*Math.sin(a)).toFixed(3))}
+ const c1=opts.c1||'#1c8a69',c2=opts.c2||'#0b4f3c',c3=opts.c3||'#05271d';
+ let body=`<defs><radialGradient id="${id}g" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="${c1}"/><stop offset=".55" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></radialGradient>
+ <radialGradient id="${id}h" cx=".35" cy=".3" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+ <polygon points="${pts.join(' ')}" fill="url(#${id}g)"/>
+ <circle r=".86" fill="none" stroke="${c3}" stroke-opacity=".55" stroke-width=".06"/>
+ <circle r=".80" fill="none" stroke="#7fe6c4" stroke-opacity=".22" stroke-width=".025"/>`;
+ if(inner==='logo') body+=`<g transform="scale(.55)"><path d="${logoPath()}" fill="${c3}" fill-opacity=".55" transform="translate(.03 .04)"/><path d="${logoPath()}" fill="#8ff0cf" fill-opacity=".55"/></g>`;
+ else body+=`<text y=".2" text-anchor="middle" font-family="Cormorant,serif" font-weight="700" font-size=".62" fill="${c3}" fill-opacity=".6" transform="translate(.025 .035)">${inner}</text><text y=".2" text-anchor="middle" font-family="Cormorant,serif" font-weight="700" font-size=".62" fill="#f1dca0">${inner}</text>`;
+ body+=`<circle r="1" fill="url(#${id}h)"/>`;
+ return body;
+}
+
+/* ---------------- build ---------------- */
+document.getElementById('seal0').innerHTML=`<svg viewBox="-1.25 -1.25 2.5 2.5">${waxSeal('logo')}</svg>`;
+document.getElementById('seal2').innerHTML=waxSeal('logo');
+logoSVG(document.getElementById('logo1'));logoSVG(document.getElementById('logo2'));
+const s10=document.getElementById('stars10');for(let i=0;i<10;i++){const s=document.createElement('span');s.textContent='✦';s10.appendChild(s)}
+const pl=document.getElementById('pathlist');
+STAGES.forEach((t,i)=>{const d=document.createElement('div');d.className='st rv'+(i==9?' fin':'');d.innerHTML=`<div class="n">${ROMAN[i]}</div><div class="tx"><small>ЭТАП ${i+1}${i==9?' · ПРОЙДЕН ✦':''}</small><b>${t}</b></div>`;pl.appendChild(d)});
+const gw=document.getElementById('groups');
+GROUPS.forEach(g=>{const s=document.createElement('div');s.className='grp';s.innerHTML=`<h3 class="rv">✦ ${g.h} ✦</h3>`;const gr=document.createElement('div');gr.className='grid'+(g.p.length==1?' one':'');
+ g.p.forEach(p=>{const [f,n,o,mt,rl,fac,th]=p;const c=document.createElement('div');c.className='card rv'+(g.big?' big':'');
+  c.innerHTML=`<i class="co a"></i><i class="co b"></i><i class="co c"></i><i class="co d"></i><svg class="ws" viewBox="-1.25 -1.25 2.5 2.5">${waxSeal(n[0]+f[0])}</svg><div class="mt">${mt}</div><div class="nm">${n} ${f}</div>${o?`<div class="fn">${f} ${n} ${o}</div>`:''}<div class="rl">${rl}</div>${fac?`<div class="fac">${fac}</div>`:''}<div class="ln"></div><div class="th">${th}</div>`;
+  gr.appendChild(c)});s.appendChild(gr);gw.appendChild(s)});
+const cw=document.getElementById('candles');for(let i=0;i<36;i++){const c=document.createElement('div');c.className='cd';c.style.height=(36+Math.round(Math.abs(Math.sin(i*2.3))*16))+'px';c.style.animationDelay=(-i*.17)+'s';cw.appendChild(c)}
+
+/* castle silhouette */
+(function(){
+ const sv=document.getElementById('castle');let h='<defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2a22"/><stop offset="1" stop-color="#03110d"/></linearGradient><linearGradient id="hz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b9f7c" stop-opacity="0"/><stop offset="1" stop-color="#0b9f7c" stop-opacity=".22"/></linearGradient></defs>';
+ h+='<rect x="0" y="120" width="1100" height="180" fill="url(#hz)"/>';
+ h+='<path d="M0 300 L0 250 Q160 215 300 232 Q420 245 520 222 Q640 200 760 228 Q900 255 1100 236 L1100 300Z" fill="#061a14"/>';
+ const T=[[180,40,140,0],[250,26,105,1],[330,54,190,0],[420,34,150,1],[520,70,250,0],[600,40,175,1],[680,56,205,0],[770,30,130,1],[850,46,160,0],[930,28,110,1]];
+ let wins='';
+ h+='<rect x="160" y="200" width="800" height="60" fill="url(#cg)"/>';
+ for(let x=160;x<960;x+=22)h+=`<rect x="${x}" y="192" width="12" height="10" fill="#0c2a22"/>`;
+ T.forEach(([cx,w,ht,k],i)=>{const top=260-ht;h+=`<rect x="${cx-w/2}" y="${top}" width="${w}" height="${ht}" fill="url(#cg)"/>`;
+  const rh=w*(k?1.3:1.75);h+=`<path d="M${cx-w/2-5} ${top} L${cx} ${top-rh} L${cx+w/2+5} ${top}Z" fill="#0a221b"/>`;
+  h+=`<line x1="${cx}" y1="${top-rh}" x2="${cx}" y2="${top-rh-12}" stroke="#0a221b" stroke-width="2"/>`;
+  const rows=Math.floor(ht/38);for(let r=0;r<rows;r++){if(Math.sin(i*7+r*3)>-.2){const wy=top+16+r*36;wins+=`<rect class="cw" x="${cx-3.5}" y="${wy}" width="7" height="12" rx="3.5" fill="#ffcf6e" style="animation-delay:${(-((i*3+r)%7)*.6).toFixed(1)}s"/>`}}
+ });
+ h+=wins;
+ h+='<path d="M0 300 L0 270 Q200 255 380 266 Q560 278 720 262 Q900 248 1100 268 L1100 300Z" fill="#03110d"/>';
+ sv.innerHTML=h+'<style>.cw{filter:drop-shadow(0 0 4px #ffb84a);animation:wf 3.2s ease-in-out infinite alternate}@keyframes wf{0%{opacity:.95}40%{opacity:.6}70%{opacity:1}100%{opacity:.75}}</style>';
+})();
+
+/* ---------------- sky canvas ---------------- */
+const cv=document.getElementById('sky'),x=cv.getContext('2d');
+let W,H,DPR,stars=[],dust=[],candles=[],bursts=[],shoot=null;
+function rs(){DPR=Math.min(devicePixelRatio||1,1.6);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0);
+ stars=[];const n=Math.round(W*H/2600);for(let i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+.2,p:Math.random()*6.28,s:.5+Math.random()*1.5});
+ dust=[];for(let i=0;i<46;i++)dust.push(nd(true));
+ candles=[];const nc=W<600?7:13;for(let i=0;i<nc;i++){const z=.35+Math.random()*.75;candles.push({x:Math.random()*W,y:Math.random()*H*1.6,z,ph:Math.random()*6.28,h:(34+Math.random()*22)*z})}
+}
+function nd(init){return{x:Math.random()*W,y:init?Math.random()*H:H+10,v:.15+Math.random()*.45,r:Math.random()*1.6+.4,ph:Math.random()*6.28,g:Math.random()<.6}}
+addEventListener('resize',rs);rs();
+function candle(c,t,sy){
+ const par=sy*c.z*.35;let y=((c.y-par)%(H*1.6)+H*1.6)%(H*1.6)-H*.3+Math.sin(t*.7+c.ph)*8*c.z;
+ const X=c.x+Math.sin(t*.3+c.ph)*6,w=c.h*.28,hh=c.h;
+ x.save();x.globalAlpha=.4+c.z*.4;
+ const g=x.createRadialGradient(X,y-4,0,X,y-4,hh*1.4);g.addColorStop(0,'rgba(255,200,100,.35)');g.addColorStop(1,'rgba(255,200,100,0)');x.fillStyle=g;x.fillRect(X-hh*1.4,y-4-hh*1.4,hh*2.8,hh*2.8);
+ const b=x.createLinearGradient(X-w/2,0,X+w/2,0);b.addColorStop(0,'#bfb08a');b.addColorStop(.45,'#fbf3dc');b.addColorStop(1,'#cdbd95');x.fillStyle=b;
+ x.beginPath();x.roundRect?x.roundRect(X-w/2,y,w,hh,[w*.25,w*.25,2,2]):x.rect(X-w/2,y,w,hh);x.fill();
+ x.fillStyle='rgba(255,250,235,.8)';x.beginPath();x.ellipse(X-w*.15,y+hh*.25,w*.12,hh*.15,0,0,6.28);x.fill();
+ const f=1+Math.sin(t*9+c.ph)*.08+Math.sin(t*13.7+c.ph)*.05,fh=hh*.32*f,fw=w*.42;
+ x.translate(X,y-1);x.rotate(Math.sin(t*2.3+c.ph)*.06);
+ const fg=x.createRadialGradient(0,-fh*.3,0,0,-fh*.3,fh);fg.addColorStop(0,'#fff');fg.addColorStop(.3,'#ffe39a');fg.addColorStop(.7,'#ff9d2e');fg.addColorStop(1,'rgba(255,120,20,0)');
+ x.fillStyle=fg;x.beginPath();x.moveTo(0,-fh);x.bezierCurveTo(fw,-fh*.4,fw*.9,0,0,0);x.bezierCurveTo(-fw*.9,0,-fw,-fh*.4,0,-fh);x.fill();
+ x.restore();
+}
+let t0=performance.now();
+function draw(now){
+ const t=(now-t0)/1000,sy=scrollY;
+ const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#020a08');bg.addColorStop(.55,'#04150f');bg.addColorStop(1,'#08251c');x.fillStyle=bg;x.fillRect(0,0,W,H);
+ const ng=x.createRadialGradient(W*.75,H*.15,0,W*.75,H*.15,Math.max(W,H)*.7);ng.addColorStop(0,'rgba(11,159,124,.13)');ng.addColorStop(1,'rgba(11,159,124,0)');x.fillStyle=ng;x.fillRect(0,0,W,H);
+ const mg=x.createRadialGradient(W*.15,H*.85,0,W*.15,H*.85,Math.max(W,H)*.6);mg.addColorStop(0,'rgba(233,196,106,.07)');mg.addColorStop(1,'rgba(233,196,106,0)');x.fillStyle=mg;x.fillRect(0,0,W,H);
+ for(const s of stars){const a=.35+.65*Math.abs(Math.sin(t*s.s+s.p));const yy=((s.y-sy*.08)%H+H)%H;x.fillStyle=`rgba(235,245,240,${a*.85})`;x.beginPath();x.arc(s.x,yy,s.r,0,6.28);x.fill();
+  if(s.r>1.2&&a>.9){x.strokeStyle=`rgba(255,240,200,${(a-.9)*4})`;x.lineWidth=.6;x.beginPath();x.moveTo(s.x-5,yy);x.lineTo(s.x+5,yy);x.moveTo(s.x,yy-5);x.lineTo(s.x,yy+5);x.stroke()}}
+ if(!shoot&&Math.random()<.004)shoot={x:Math.random()*W*.8+W*.2,y:Math.random()*H*.4,l:0};
+ if(shoot){shoot.l+=1;const k=shoot.l/60,sx=shoot.x-k*W*.5,sy2=shoot.y+k*W*.22;const gr=x.createLinearGradient(sx,sy2,sx+90,sy2-40);gr.addColorStop(0,`rgba(255,240,200,${1-k})`);gr.addColorStop(1,'rgba(255,240,200,0)');x.strokeStyle=gr;x.lineWidth=1.6;x.beginPath();x.moveTo(sx,sy2);x.lineTo(sx+90,sy2-40);x.stroke();if(k>=1)shoot=null}
+ for(const c of candles)candle(c,t,sy);
+ for(let i=0;i<dust.length;i++){const d=dust[i];d.y-=d.v;d.x+=Math.sin(t+d.ph)*.25;if(d.y<-10)dust[i]=nd(false);
+  const a=.4+.6*Math.abs(Math.sin(t*1.5+d.ph));x.fillStyle=d.g?`rgba(255,215,130,${a*.8})`:`rgba(120,240,200,${a*.6})`;x.shadowColor=d.g?'#ffcf6e':'#3fe0b0';x.shadowBlur=8;x.beginPath();x.arc(d.x,d.y,d.r,0,6.28);x.fill()}
+ x.shadowBlur=0;
+ for(let i=bursts.length-1;i>=0;i--){const p=bursts[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.vx*=.98;p.l-=.016;if(p.l<=0){bursts.splice(i,1);continue}
+  x.fillStyle=p.g?`rgba(255,220,140,${p.l})`:`rgba(140,255,215,${p.l})`;x.shadowColor=p.g?'#ffcf6e':'#3fe0b0';x.shadowBlur=10;
+  x.beginPath();const r=p.r*p.l;x.moveTo(p.x,p.y-r*2);x.lineTo(p.x+r*.6,p.y-r*.6);x.lineTo(p.x+r*2,p.y);x.lineTo(p.x+r*.6,p.y+r*.6);x.lineTo(p.x,p.y+r*2);x.lineTo(p.x-r*.6,p.y+r*.6);x.lineTo(p.x-r*2,p.y);x.lineTo(p.x-r*.6,p.y-r*.6);x.fill()}
+ x.shadowBlur=0;
+ requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+function burst(px,py,n=36){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=1+Math.random()*4.5;bursts.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.5,l:1,r:1.5+Math.random()*2.5,g:Math.random()<.65})}}
+
+/* ---------------- interactions ---------------- */
+const intro=document.getElementById('intro');
+function openEnv(){if(intro.classList.contains('open'))return;const r=document.getElementById('seal0').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,70);
+ intro.classList.add('open');setTimeout(()=>{document.body.classList.remove('locked');lightStars()},1700)}
+document.getElementById('env').addEventListener('click',openEnv);
+intro.addEventListener('click',e=>{if(e.target===intro)openEnv()});
+function lightStars(){const ss=[...s10.children];ss.forEach(s=>s.classList.remove('on'));document.getElementById('done').classList.remove('on');
+ ss.forEach((s,i)=>setTimeout(()=>{s.classList.add('on');const r=s.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,10);if(i==9){document.getElementById('done').classList.add('on');burst(innerWidth/2,r.top,60)}},300+i*260))}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('.st').forEach((el,i)=>el.style.transitionDelay=(i%3*.08)+'s');
+const ioc=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){[...cw.children].forEach((c,i)=>setTimeout(()=>c.classList.add('lit'),200+i*90));ioc.disconnect()}}),{threshold:.4});ioc.observe(cw);
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',e=>{burst(e.clientX,e.clientY,40);c.classList.add('glow');setTimeout(()=>c.classList.remove('glow'),1400)}));
+document.getElementById('share').onclick=async()=>{const d={title:'Свиток благодарности · Орден Наставничества',text:'10 этапов СтудНаста пройдено. Спасибо каждому наставнику 💚',url:location.href};
+ try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);alert('Ссылка скопирована ✦')}}catch(e){}};
+document.getElementById('again').onclick=()=>{scrollTo({top:0});intro.classList.remove('open');document.body.classList.add('locked')};
+if(location.hash==='#open'){intro.classList.add('open');document.body.classList.remove('locked');lightStars()}
+</script>
+</body></html>
