@@ -18,7 +18,8 @@ html{background:var(--ink);scroll-behavior:smooth}
 body{margin:0;color:#e9efe9;font-family:Montserrat,system-ui,sans-serif;overflow-x:hidden}
 body.locked{overflow:hidden;height:100vh}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
-main{position:relative;z-index:2}
+main{position:relative;z-index:2;overflow-x:clip}
+[hidden]{display:none!important}
 section{position:relative;padding:90px 22px;max-width:980px;margin:0 auto}
 .gold{background:linear-gradient(100deg,#9c6d22 0%,#e9c46a 22%,#fff3c8 40%,#e9c46a 55%,#a87b2c 75%,#f6d88a 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite}
 @keyframes sheen{to{background-position:-220% 0}}
@@ -66,7 +67,7 @@ section{position:relative;padding:90px 22px;max-width:980px;margin:0 auto}
 .stars10 span.on{color:var(--gold2);text-shadow:0 0 10px #ffd27a,0 0 26px rgba(255,190,80,.8);transform:scale(1.15)}
 .done{font-weight:700;letter-spacing:.38em;font-size:13px;color:var(--eml);text-shadow:0 0 14px rgba(63,224,176,.6);opacity:0;transition:opacity 1s}
 .done.on{opacity:1}
-#castle{width:min(1100px,150vw);margin-top:auto;display:block;position:relative;left:50%;transform:translateX(-50%)}
+#castle{width:max(100vw,min(1500px,235vw));max-width:none;flex:none;margin-top:auto;display:block}
 .scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;color:#cfe9df;opacity:.75;text-align:center}
 .scroll::after{content:'';display:block;margin:8px auto 0;width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:drip 2s infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -133,21 +134,6 @@ p.lead{text-align:center;font-family:Cormorant;font-style:italic;font-size:clamp
 .card .fb .rl{color:#4a3a1c;font-weight:500}.card .fb .fac{color:#0b6e55}
 .card .fb .ln{background:linear-gradient(90deg,transparent,#a87b2c,transparent)}
 .fb .ws2{width:46px;height:46px;margin:14px auto 0}
-#vf{position:fixed;inset:10px;pointer-events:none;z-index:6;opacity:0;transition:opacity 2s}
-#vf.on{opacity:.8}
-#vf i{position:absolute;width:56px;height:56px;border:1.5px solid #e9c46a;filter:drop-shadow(0 0 4px rgba(255,207,110,.6))}
-#vf i::after{content:'';position:absolute;width:6px;height:6px;border-radius:50%;background:#fff1c1;box-shadow:0 0 8px #ffcf6e}
-#vf .a{left:0;top:0;border-right:0;border-bottom:0;border-radius:18px 0 0 0}#vf .a::after{left:8px;top:8px}
-#vf .b{right:0;top:0;border-left:0;border-bottom:0;border-radius:0 18px 0 0}#vf .b::after{right:8px;top:8px}
-#vf .c{left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 18px}#vf .c::after{left:8px;bottom:8px}
-#vf .d{right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 18px 0}#vf .d::after{right:8px;bottom:8px}
-#mus{position:fixed;right:14px;bottom:14px;z-index:15;width:44px;height:44px;border-radius:50%;border:1px solid #e9c46a;background:radial-gradient(circle at 35% 30%,#1b6a53,#06261d);color:#fff1c1;font-size:22px;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 1s;box-shadow:0 0 18px rgba(233,196,106,.35)}
-#mus.show{opacity:1;pointer-events:auto}
-#mus.on::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(233,196,106,.6);animation:ring 1.8s infinite}
-#mus.off{color:#6f8f84}
-@keyframes ring{to{transform:scale(1.35);opacity:0}}
-.film{max-width:380px;margin:34px auto 0;border-radius:14px;padding:8px;background:linear-gradient(160deg,#e9c46a,#7a5418 40%,#f6d88a 70%,#8a6424);box-shadow:0 0 40px rgba(233,196,106,.25),0 24px 50px rgba(0,0,0,.5)}
-.film video{display:block;width:100%;aspect-ratio:9/16;border-radius:9px;background:#03110d}
 .path .prog{position:absolute;left:30px;top:10px;width:4px;border-radius:2px;background:linear-gradient(#ffe9a8,#e9c46a 60%,#3fe0b0);box-shadow:0 0 14px rgba(255,207,110,.8);height:0}
 .st .n{transition:box-shadow .8s,transform .8s}
 .st.lit .n{box-shadow:0 0 0 4px rgba(233,196,106,.15),0 0 34px rgba(255,207,110,.65);transform:scale(1.06)}
@@ -171,6 +157,22 @@ p.lead{text-align:center;font-family:Cormorant;font-style:italic;font-size:clamp
 .chips span{padding:10px 16px;border-radius:30px;border:1px solid rgba(233,196,106,.45);background:rgba(11,159,124,.1);font-size:13px;font-weight:600;letter-spacing:.04em;color:#e9f5ef}
 .chips span::before{content:'✦ ';color:var(--gold)}
 
+/* ---------- personal scroll ---------- */
+.pf{display:flex;gap:10px;max-width:520px;margin:28px auto 0;flex-wrap:wrap;justify-content:center}
+.pf input{flex:1 1 220px;min-width:0;font:600 17px Montserrat;color:#fff8e4;background:#06231b;border:1px solid var(--gold);border-radius:40px;padding:14px 20px;outline:none}
+.pf input::placeholder{color:#8fb8a9;font-weight:500}.pf input:focus{box-shadow:0 0 0 3px rgba(63,224,176,.3)}
+.ps{max-width:520px;margin:30px auto 0;padding:40px 26px 30px;text-align:center;color:#3b2a12;border-radius:8px;border:1px solid #b08a3e;background:linear-gradient(90deg,#d8bf86,#f6e9c6 10%,#f8edcf 50%,#f3e3bb 90%,#d3b77a);box-shadow:inset 0 0 50px rgba(120,80,20,.3),0 0 50px rgba(233,196,106,.25);animation:psin .9s cubic-bezier(.2,.8,.2,1)}
+.ps[hidden]{display:none}
+@keyframes psin{from{opacity:0;transform:translateY(30px) scale(.94)}}
+.ps small{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#0b6e55}
+.ps b{display:block;font-family:Cormorant;font-weight:700;font-size:clamp(34px,9vw,48px);line-height:1.1;margin:10px 0 14px;overflow-wrap:anywhere;color:#4a3410}
+.ps p{font-family:Cormorant;font-weight:600;font-size:clamp(20px,5vw,23px);line-height:1.42;margin:0 0 12px}
+.ps svg{width:78px;margin-top:8px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+#mine{padding-bottom:0}
+.cnt{position:relative;text-align:center;margin:40px auto 0;font-weight:600;font-size:14px;color:#d5f3e8}
+.cnt i{display:block;height:4px;border-radius:4px;max-width:320px;margin:12px auto 0;background:#12382d;overflow:hidden}
+.cnt i::after{content:'';display:block;height:100%;width:calc(var(--v,0)*100%);background:linear-gradient(90deg,#e9c46a,#fff1c1);transition:width .6s}
+
 /* ---------- finale ---------- */
 #fin{text-align:center;padding-bottom:140px}
 #fin .logo{width:92px;height:92px;filter:drop-shadow(0 0 24px rgba(63,224,176,.7))}
@@ -185,9 +187,7 @@ p.lead{text-align:center;font-family:Cormorant;font-style:italic;font-size:clamp
 </style></head>
 <body class="locked">
 <canvas id="sky"></canvas>
-<div id="vf"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
-<button id="mus" aria-label="Музыка">♪</button>
-<audio id="au" src="music.m4a?v=2" loop preload="auto"></audio>
+
 
 <div id="intro">
  <div class="cap">Орден Наставничества · СтудНаст</div>
@@ -213,6 +213,8 @@ p.lead{text-align:center;font-family:Cormorant;font-style:italic;font-size:clamp
  <svg id="castle" viewBox="0 0 1100 300" preserveAspectRatio="xMidYMax meet"></svg>
  <div class="scroll">ЛИСТАЙТЕ</div>
 </section>
+
+<section id="mine" hidden><div class="ps" id="ps0" hidden><small>Личный свиток</small><b></b><p>Спасибо, что были рядом на этом пути. За помощь, за терпение и за доброе слово в нужный момент.</p><p>Ваш свет есть в каждом из десяти этапов.</p><svg viewBox="-1.25 -1.25 2.5 2.5"></svg></div></section>
 
 <section id="letter">
  <div class="scroll-wrap rv" id="sw">
@@ -242,6 +244,7 @@ p.lead{text-align:center;font-family:Cormorant;font-style:italic;font-size:clamp
  <h2 class="t gold">Хранители Ордена</h2>
  <p class="lead">Имена, которые мы запомним. Нажмите на печать — и свиток откроет свои слова.</p></div>
  <div id="groups"></div>
+ <div class="cnt" id="cnt"><span></span><i></i></div>
 </section>
 
 <section id="keepers">
@@ -252,11 +255,13 @@ p.lead{text-align:center;font-family:Cormorant;font-style:italic;font-size:clamp
  <p class="kp rv">Ваших имён здесь нет — но <em>ваш свет есть в каждом этапе</em>. Каждая свеча на этой странице горит для одного из вас.</p>
 </section>
 
-<section id="film">
- <div class="rv" style="text-align:center"><div class="cap">Фильм благодарности</div>
- <h2 class="t gold">Свиток в движении</h2>
- <p class="lead">Минута о нашем пути — с музыкой, написанной специально для Ордена.</p>
- <div class="film"><video id="vid" src="film.mp4?v=2" poster="film.jpg?v=2" controls playsinline preload="none"></video></div></div>
+<section id="gift">
+ <div class="rv" style="text-align:center"><div class="cap">Именной свиток</div>
+ <h2 class="t gold">Поблагодарите лично</h2>
+ <p class="lead">Впишите имя того, кто помогал вам на этом пути. Появится личный свиток, и его можно отправить ссылкой.</p>
+ <form class="pf" id="pf"><input id="pn" maxlength="40" placeholder="Имя наставника" aria-label="Имя наставника" autocomplete="off"><button class="btn">✦ Создать свиток</button></form></div>
+ <div class="ps" id="ps1" hidden><small>Личный свиток</small><b></b><p>Спасибо, что были рядом на этом пути. За помощь, за терпение и за доброе слово в нужный момент.</p><p>Ваш свет есть в каждом из десяти этапов.</p><svg viewBox="-1.25 -1.25 2.5 2.5"></svg></div>
+ <div class="btns" id="psb" hidden><button class="btn g" id="pss">Отправить этот свиток</button></div>
 </section>
 
 <section id="dirs">
@@ -363,8 +368,8 @@ const cw=document.getElementById('candles');for(let i=0;i<36;i++){const c=docume
  let wins='';
  h+='<rect x="160" y="200" width="800" height="60" fill="url(#cg)"/>';
  for(let x=160;x<960;x+=22)h+=`<rect x="${x}" y="192" width="12" height="10" fill="#0c2a22"/>`;
- T.forEach(([cx,w,ht,k],i)=>{const top=260-ht;h+=`<rect x="${cx-w/2}" y="${top}" width="${w}" height="${ht}" fill="url(#cg)"/>`;
-  const rh=w*(k?1.3:1.75);h+=`<path d="M${cx-w/2-5} ${top} L${cx} ${top-rh} L${cx+w/2+5} ${top}Z" fill="#0a221b"/>`;
+ T.forEach(([cx,w,h0,k],i)=>{const ht=h0*.62,top=260-ht;h+=`<rect x="${cx-w/2}" y="${top}" width="${w}" height="${ht}" fill="url(#cg)"/>`;
+  const rh=w*(k?1.3:1.3);h+=`<path d="M${cx-w/2-5} ${top} L${cx} ${top-rh} L${cx+w/2+5} ${top}Z" fill="#0a221b"/>`;
   h+=`<line x1="${cx}" y1="${top-rh}" x2="${cx}" y2="${top-rh-12}" stroke="#0a221b" stroke-width="2"/>`;
   const rows=Math.floor(ht/38);for(let r=0;r<rows;r++){if(Math.sin(i*7+r*3)>-.2){const wy=top+16+r*36;wins+=`<rect class="cw" x="${cx-3.5}" y="${wy}" width="7" height="12" rx="3.5" fill="#ffcf6e" style="animation-delay:${(-((i*3+r)%7)*.6).toFixed(1)}s"/>`}}
  });
@@ -422,10 +427,7 @@ function burst(px,py,n=36){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=1+M
 
 /* ---------------- interactions ---------------- */
 const intro=document.getElementById('intro');
-const au=document.getElementById('au'),mus=document.getElementById('mus');au.volume=.55;
-function setMus(on){if(on){au.play().then(()=>{mus.classList.add('on');mus.classList.remove('off')}).catch(()=>{mus.classList.add('off')})}else{au.pause();mus.classList.remove('on');mus.classList.add('off')}}
-mus.onclick=e=>{e.stopPropagation();setMus(au.paused)};
-function openEnv(){if(intro.classList.contains('open'))return;setMus(true);mus.classList.add('show');document.getElementById('vf').classList.add('on');const r=document.getElementById('seal0').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,70);
+function openEnv(){if(intro.classList.contains('open'))return;const r=document.getElementById('seal0').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,70);
  intro.classList.add('open');setTimeout(()=>{document.body.classList.remove('locked');lightStars()},3100)}
 document.getElementById('env').addEventListener('click',openEnv);
 intro.addEventListener('click',e=>{if(e.target===intro)openEnv()});
@@ -435,8 +437,17 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 document.querySelectorAll('.st').forEach((el,i)=>el.style.transitionDelay=(i%3*.08)+'s');
 const ioc=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){[...cw.children].forEach((c,i)=>setTimeout(()=>c.classList.add('lit'),200+i*90));ioc.disconnect()}}),{threshold:.4});ioc.observe(cw);
-document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',e=>{burst(e.clientX,e.clientY,c.classList.contains('open')?16:46);c.classList.toggle('open')}));
-document.getElementById('vid').addEventListener('play',()=>setMus(false));
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',e=>{burst(e.clientX,e.clientY,c.classList.contains('open')?16:46);c.classList.toggle('open');c.dataset.s=1;count()}));
+const allC=[...document.querySelectorAll('.card')],cnt=document.getElementById('cnt');let full=0;
+function count(){const n=allC.filter(c=>c.dataset.s).length;cnt.firstElementChild.textContent=n===allC.length?'Все свитки открыты. Спасибо каждому ✦':`Открыто свитков: ${n} из ${allC.length}`;cnt.lastElementChild.style.setProperty('--v',n/allC.length);
+ if(n===allC.length&&!full){full=1;for(let k=0;k<6;k++)setTimeout(()=>burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.2+Math.random()*.5),50),k*350)}}count();
+/* personal scroll: the name lives only in the link */
+const clean=v=>v.replace(/\s+/g,' ').trim().slice(0,40);
+function fill(id,n){const e=document.getElementById(id);e.querySelector('b').textContent=n;e.querySelector('svg').innerHTML=waxSeal('logo');e.hidden=true;void e.offsetWidth;e.hidden=false;return e}
+async function send(url,text){try{if(navigator.share)await navigator.share({title:'Личный свиток благодарности',text,url});else{await navigator.clipboard.writeText(url);alert('Ссылка скопирована ✦')}}catch(e){if(e.name!=='AbortError')prompt('Скопируйте ссылку:',url)}}
+let cur='';document.getElementById('pf').addEventListener('submit',e=>{e.preventDefault();const inp=document.getElementById('pn');cur=clean(inp.value);if(!cur){inp.focus();return}inp.blur();const el=fill('ps1',cur);document.getElementById('psb').hidden=false;el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>burst(innerWidth/2,innerHeight/2,60),500)});
+document.getElementById('pss').onclick=()=>send(location.origin+location.pathname+'#for='+encodeURIComponent(cur),cur+', это вам 💚');
+if(location.hash.startsWith('#for=')){let n='';try{n=clean(decodeURIComponent(location.hash.slice(5)))}catch(e){}if(n){fill('ps0',n);document.getElementById('mine').hidden=false;document.querySelector('#intro .cap').textContent='Для вас: '+n}}
 /* sparkle trail */
 let lastS=0;function trail(px,py){const n=performance.now();if(n-lastS<28)return;lastS=n;for(let i=0;i<2;i++){const a=Math.random()*6.28,v=.3+Math.random()*1.2;bursts.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.6,l:.8,r:.9+Math.random()*1.6,g:Math.random()<.75})}}
 addEventListener('pointermove',e=>trail(e.clientX,e.clientY),{passive:true});
@@ -448,8 +459,8 @@ function onScroll(){const r=pathEl.getBoundingClientRect(),hh=r.height-20;const 
 let sch=0;addEventListener('scroll',()=>{if(!sch){sch=1;requestAnimationFrame(()=>{onScroll();sch=0})}},{passive:true});onScroll();
 /* finale fireworks */
 let fw=0;const iof=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!fw){fw=1;for(let k=0;k<7;k++)setTimeout(()=>burst(innerWidth*(.2+Math.random()*.6),innerHeight*(.15+Math.random()*.35),55),k*650);setTimeout(()=>fw=0,9000)}}),{threshold:.6});iof.observe(document.querySelector('#fin .big'));
-document.getElementById('share').onclick=async()=>{const d={title:'Свиток благодарности · Орден Наставничества',text:'10 этапов СтудНаста пройдено. Спасибо каждому наставнику 💚',url:location.href};
- try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);alert('Ссылка скопирована ✦')}}catch(e){}};
+document.getElementById('share').onclick=async()=>{const d={title:'Свиток благодарности · Орден Наставничества',text:'10 этапов СтудНаста пройдено. Спасибо каждому наставнику 💚',url:location.origin+location.pathname};
+ try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);alert('Ссылка скопирована ✦')}}catch(e){}};
 document.getElementById('again').onclick=()=>{scrollTo({top:0});intro.classList.remove('open');document.body.classList.add('locked');document.querySelectorAll('.card.open').forEach(c=>c.classList.remove('open'))};
 if(location.hash==='#open'){intro.classList.add('open');document.body.classList.remove('locked');lightStars()}
 </script>
